@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이채람 포트폴리오</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+        }
+        body {
+            background-color: #fbf7f9;
+            background-image:
+                radial-gradient(#3a3a3a 1.1px, transparent 1.1px),
+                repeating-linear-gradient(45deg, rgba(242, 197, 208, 0.12) 0 10px, transparent 10px 20px);
+            background-size: 24px 24px, 100% 100%;
+            color: #33333a;
+            line-height: 1.7;
+            position: relative;
+            overflow-x: hidden;
+        }
+        /* ===== 장식 별 · 하트 (고정 배경) ===== */
+        .deco {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.8;
+            z-index: 0; /* 텍스트 카드 아래 층 */
+        }
+        .deco.star1 { top: 60px; left: 4%; }
+        .deco.star2 { top: 200px; right: 5%; }
+        .deco.star3 { bottom: 120px; left: 6%; }
+        .deco.star4 { bottom: 60px; right: 7%; }
+        .deco.spark1 { top: 150px; left: 2%; opacity: 0.55; }
+        .deco.spark2 { top: 320px; right: 3%; opacity: 0.55; }
+        .deco.heart1 { top: 260px; left: 3%; opacity: 0.5; }
+        .deco.heart2 { bottom: 180px; right: 4%; opacity: 0.5; }
+        .deco.bow1 { top: 90px; right: 8%; opacity: 0.6; }
+        .deco.bow2 { bottom: 90px; left: 4%; opacity: 0.6; }
+        .deco.flower1 { top: 430px; left: 2.5%; opacity: 0.45; }
+        .deco.puzzle1 { bottom: 230px; right: 3.5%; opacity: 0.4; }
+        .deco.heart3 { bottom: 320px; left: 3.5%; opacity: 0.45; }
+        .deco.spark3 { top: 400px; right: 4%; opacity: 0.5; }
+        /* 레퍼런스 스타일 장식: 날개 · 우표 · 다이아몬드 별 · 도트 원 · 음표 */
+        .deco.wing1 { top: 130px; left: 1.5%; opacity: 0.45; }
+        .deco.stamp1 { top: 70px; right: 2.5%; opacity: 0.55; }
+        .deco.diamond1 { top: 300px; left: 2%; opacity: 0.5; }
+        .deco.diamond2 { bottom: 210px; right: 2%; opacity: 0.5; }
+        .deco.polka1 { top: 250px; right: 1.5%; opacity: 0.35; }
+        .deco.note1 { bottom: 160px; left: 2%; opacity: 0.5; }
+
+        /* ===== 카드 주변 대형 한스타일 장식 (텍스트·버튼 아래 층) ===== */
+        .frame-deco {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.38;
+        }
+        .frame-deco.big-bow-l { top: 240px; left: 1.2%; }
+        .frame-deco.big-heart-r { top: 360px; right: 1.2%; }
+        .frame-deco.big-flower-l { top: 620px; left: 1.6%; }
+        .frame-deco.big-note-r { top: 700px; right: 1.6%; }
+        .frame-deco.big-polka-l { top: 980px; left: 1.4%; }
+        .frame-deco.big-stamp-r { top: 1080px; right: 1.4%; }
+        .frame-deco.big-star-l { top: 1320px; left: 1.8%; }
+        .frame-deco.big-heart-l { bottom: 90px; left: 1.5%; }
+        .frame-deco.big-bow-r { bottom: 130px; right: 1.5%; }
+
+        /* ===== 헤더 (브라우저 탭 느낌) ===== */
+        header {
+            background-color: #2b2b30;
+            background-image: radial-gradient(#ffffff 1px, transparent 1px);
+            background-size: 14px 14px;
+            color: #ffffff;
+            padding: 18px 24px 0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .header-wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 12px;
+        }
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #fbeef2;
+        }
+        .logo .heart { color: #f2c5d0; }
+        nav ul {
+            display: flex;
+            gap: 10px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        nav a {
+            display: inline-block;
+            background-color: #fbeef2;
+            color: #33333a;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 14px 14px 0 0;
+        }
+        nav a:hover { background-color: #f2c5d0; }
+
+        /* ===== 컨테이너 ===== */
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 40px 24px;
+            position: relative;
+        }
+        section { margin-bottom: 56px; }
+        h2 {
+            font-size: 24px;
+            margin-bottom: 22px;
+            color: #2b2b30;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        h2 .pink-line {
+            display: inline-block;
+            width: 32px;
+            height: 14px;
+            background-color: #f2c5d0;
+            border-radius: 6px;
+        }
+
+        /* ===== 공통 카드 ===== */
+        .card {
+            background-color: #ffffff;
+            border: 2px dashed #3a3a3a;
+            border-radius: 18px;
+            box-shadow: 6px 6px 0 #f2c5d0;
+            padding: 28px;
+            position: relative;
+        }
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 10px; left: 14px; right: 14px;
+            height: 10px;
+            background-image: radial-gradient(#3a3a3a 1px, transparent 1px);
+            background-size: 12px 12px;
+            opacity: 0.25;
+            pointer-events: none;
+        }
+
+        /* ===== 자기소개 레이아웃 ===== */
+        .intro-wrap {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 34px;
+            align-items: start;
+        }
+        /* ===== 일러스트 독립 컨테이너 ===== */
+        .scene-motion {
+            background-color: #ffffff;
+            border: 2px solid #3a3a3a;
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: 5px 5px 0 #f2c5d0;
+            text-align: center;
+            margin-top: 14px;
+        }
+        .scene-motion .frame-inner {
+            border: 2px dotted #3a3a3a;
+            border-radius: 14px;
+            padding: 14px;
+        }
+        .photo-caption {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #8c6070;
+            letter-spacing: 0.5px;
+        }
+        .profile-tag {
+            display: inline-block;
+            background-color: #fbeef2;
+            border: 1px solid #f2c5d0;
+            color: #8c2f4a;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+        .intro-card p { margin-bottom: 12px; }
+        .intro-card p:last-child { margin-bottom: 0; }
+        .intro-list {
+            margin-top: 16px;
+            list-style: none;
+        }
+        .intro-list li {
+            padding: 6px 0 6px 22px;
+            position: relative;
+        }
+        .intro-list li::before {
+            content: "♥";
+            position: absolute;
+            left: 0;
+            color: #f2c5d0;
+            font-size: 13px;
+        }
+
+        /* ===== 메모 카드 ===== */
+        .memo-card {
+            background-color: #fff;
+            border: 1.5px solid #3a3a3a;
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 #f2c5d0;
+            padding: 20px 22px;
+        }
+        .memo-card h3 {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            color: #8c6070;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+        .memo-card ul { list-style: none; }
+        .memo-card li {
+            padding: 7px 0 7px 24px;
+            position: relative;
+            font-size: 14px;
+            border-bottom: 1px dotted #e6c9d2;
+        }
+        .memo-card li::before {
+            content: "";
+            position: absolute;
+            left: 4px;
+            top: 13px;
+            width: 8px; height: 8px;
+            border: 1.5px solid #3a3a3a;
+            border-radius: 50%;
+            background: #fff;
+        }
+
+        /* ===== 프로젝트 ===== */
+        .project-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .project-card {
+            background-color: #ffffff;
+            border: 2px solid #3a3a3a;
+            border-radius: 18px;
+            box-shadow: 5px 5px 0 #f2c5d0;
+            padding: 26px;
+            position: relative;
+        }
+        .project-card .stamp {
+            display: inline-block;
+            border: 1.5px dashed #3a3a3a;
+            border-radius: 8px;
+            padding: 3px 10px;
+            font-size: 12px;
+            color: #8c6070;
+            margin-bottom: 12px;
+        }
+        .project-card h3 {
+            margin-bottom: 10px;
+            color: #2b2b30;
+            font-size: 18px;
+        }
+        .project-card > p { color: #55555e; font-size: 15px; }
+        .detail-btn {
+            margin-top: 16px;
+            padding: 9px 18px;
+            background-color: #2b2b30;
+            color: #fbeef2;
+            border: 1.5px solid #2b2b30;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .detail-btn:hover { background-color: #8c2f4a; border-color: #8c2f4a; }
+        .project-detail {
+            display: none;
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px dashed #3a3a3a;
+            font-size: 15px;
+            color: #44444a;
+        }
+        .project-detail p { margin-bottom: 6px; }
+
+        /* ===== 역량 ===== */
+        .skill-wrap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+        .skill-item {
+            background-color: #ffffff;
+            border: 1.5px solid #3a3a3a;
+            border-radius: 14px;
+            padding: 20px 22px;
+            box-shadow: 3px 3px 0 #fbeef2;
+            position: relative;
+        }
+        .skill-item h4 { margin-bottom: 8px; color: #8c2f4a; }
+
+        /* ===== 활동 ===== */
+        .activity-item {
+            background-color: #ffffff;
+            border: 1.5px solid #3a3a3a;
+            border-radius: 14px;
+            padding: 22px 24px;
+            margin-bottom: 16px;
+            box-shadow: 3px 3px 0 #fbeef2;
+            position: relative;
+        }
+        .activity-item h4 { margin-bottom: 6px; color: #2b2b30; }
+
+        /* ===== 연락처 ===== */
+        .contact-box p { margin-bottom: 10px; font-size: 16px; }
+        .contact-box p:last-child { margin-bottom: 0; }
+        .contact-email { color: #8c2f4a; font-weight: 600; }
+
+        footer {
+            text-align: center;
+            padding: 28px 24px;
+            font-size: 14px;
+            color: #8c6070;
+        }
+
+        /* ===== 일러스트 애니메이션 ===== */
+        .scene-motion {
+            will-change: transform;
+            transform-origin: center center;
+        }
+        .anim-toggle-btn {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 7px 14px;
+            background-color: #ffffff;
+            color: #3a3a3a;
+            border: 1.5px solid #f2c5d0;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .anim-toggle-btn:hover { background-color: #fbeef2; }
+
+        /* ===== 배경 거품 레이어 (텍스트 아래) ===== */
+        .bubble-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .bubble {
+            position: absolute;
+            border-radius: 999px;
+            background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.25) 22%, rgba(242, 197, 208, 0.35) 60%, rgba(201, 154, 168, 0.25) 100%);
+            border: 1px solid rgba(201, 154, 168, 0.35);
+            box-shadow: inset -2px -3px 6px rgba(201, 154, 168, 0.2);
+        }
+        .container { position: relative; z-index: 1; }
+
+        /* ===== 접근성: 동작 줄이기 ===== */
+        @media (prefers-reduced-motion: reduce) {
+            .scene-motion { transform: none !important; }
+            .bubble { display: none; }
+        }
+
+        /* 카드 안쪽 코너 장식 (텍스트를 가리지 않는 여백 위치) */
+        .card-deco {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+        .card-deco.tr { top: 14px; right: 18px; }
+        .card-deco.bl { bottom: 14px; left: 18px; }
+
+        /* ===== 모바일 ===== */
+        @media (max-width: 768px) {
+            /* 모바일에서도 장식을 표시하되 작게·옅게 처리해 텍스트를 가리지 않음 */
+            .deco { opacity: 0.3; }
+            .frame-deco { opacity: 0.22; }
+            .frame-deco.big-bow-l, .frame-deco.big-bow-r { width: 34px; height: 26px; }
+            .frame-deco.big-heart-r, .frame-deco.big-heart-l { width: 26px; height: 24px; }
+            .frame-deco.big-flower-l { width: 26px; height: 26px; }
+            .frame-deco.big-note-r { width: 20px; height: 28px; }
+            .frame-deco.big-polka-l, .frame-deco.big-star-l { width: 24px; height: 24px; }
+            .frame-deco.big-stamp-r { width: 26px; height: 30px; }
+            .intro-wrap { grid-template-columns: 1fr; }
+            /* 모바일: 글을 먼저, 일러스트를 글 아래에 배치 */
+            .intro-text { order: 1; }
+            .scene-motion { order: 2; margin-top: 26px; }
+            .top-row { flex-direction: column; }
+            nav ul { justify-content: center; }
+            .card, .project-card, .skill-item, .activity-item, .scene-motion { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 배경 거품 레이어 -->
+    <div class="bubble-layer" id="bubbleLayer"></div>
+
+    <!-- 배경 장식 별 -->
+    <svg class="deco star1" width="28" height="28" viewBox="0 0 28 28"><path d="M14 0 L17 10 L27 14 L17 18 L14 28 L11 18 L1 14 L11 10 Z" fill="#f2c5d0"/></svg>
+    <svg class="deco star2" width="22" height="22" viewBox="0 0 28 28"><path d="M14 0 L17 10 L27 14 L17 18 L14 28 L11 18 L1 14 L11 10 Z" fill="#f7d9e2"/></svg>
+    <svg class="deco star3" width="22" height="22" viewBox="0 0 28 28"><path d="M14 0 L17 10 L27 14 L17 18 L14 28 L11 18 L1 14 L11 10 Z" fill="#f2c5d0"/></svg>
+    <svg class="deco star4" width="28" height="28" viewBox="0 0 28 28"><path d="M14 0 L17 10 L27 14 L17 18 L14 28 L11 18 L1 14 L11 10 Z" fill="#f7d9e2"/></svg>
+
+    <!-- 추가 장식: 반짝이 별 · 하트 · 리본 (텍스트 아래 배경) -->
+    <svg class="deco spark1" width="16" height="16" viewBox="0 0 24 24"><path d="M12 0 L14.5 9.5 24 12 14.5 14.5 12 24 9.5 14.5 0 12 9.5 9.5 Z" fill="#f2c5d0"/></svg>
+    <svg class="deco spark2" width="14" height="14" viewBox="0 0 24 24"><path d="M12 0 L14.5 9.5 24 12 14.5 14.5 12 24 9.5 14.5 0 12 9.5 9.5 Z" fill="#7d93a6" opacity="0.7"/></svg>
+    <svg class="deco heart1" width="18" height="18" viewBox="0 0 24 24"><path d="M12 21 C6 16 2 12 2 8.5 C2 5 5 3 8 3 C10 3 12 5 12 7 C12 5 14 3 16 3 C19 3 22 5 22 8.5 C22 12 18 16 12 21 Z" fill="#f7d9e2"/></svg>
+    <svg class="deco heart2" width="16" height="16" viewBox="0 0 24 24"><path d="M12 21 C6 16 2 12 2 8.5 C2 5 5 3 8 3 C10 3 12 5 12 7 C12 5 14 3 16 3 C19 3 22 5 22 8.5 C22 12 18 16 12 21 Z" fill="#f2c5d0"/></svg>
+    <svg class="deco bow1" width="30" height="22" viewBox="0 0 36 26">
+        <path d="M18 13 L4 3 Q0 13 4 23 Z" fill="#f2c5d0"/>
+        <path d="M18 13 L32 3 Q36 13 32 23 Z" fill="#f2c5d0"/>
+        <circle cx="18" cy="13" r="4" fill="#8c6070"/>
+    </svg>
+    <svg class="deco bow2" width="26" height="20" viewBox="0 0 36 26">
+        <path d="M18 13 L4 3 Q0 13 4 23 Z" fill="#f7d9e2"/>
+        <path d="M18 13 L32 3 Q36 13 32 23 Z" fill="#f7d9e2"/>
+        <circle cx="18" cy="13" r="4" fill="#8c6070"/>
+    </svg>
+    <!-- 추가 장식: 네잎 꽃 · 퍼즐 조각 · 작은 하트 · 반짝이 (배경, 텍스트 아래) -->
+    <svg class="deco flower1" width="22" height="22" viewBox="0 0 24 24">
+        <circle cx="12" cy="6" r="4" fill="#f7d9e2"/>
+        <circle cx="18" cy="12" r="4" fill="#f7d9e2"/>
+        <circle cx="12" cy="18" r="4" fill="#f7d9e2"/>
+        <circle cx="6" cy="12" r="4" fill="#f7d9e2"/>
+        <circle cx="12" cy="12" r="2.5" fill="#f2c5d0"/>
+    </svg>
+    <svg class="deco puzzle1" width="22" height="22" viewBox="0 0 24 24">
+        <path d="M5 5 h6 v3 a2 2 0 0 1 4 0 V5 h4 v6 h-3 a2 2 0 0 0 0 4 h3 v4 h-6 v-3 a2 2 0 0 0-4 0 v3 H5 Z" fill="#f7d9e2" stroke="#c99aa8" stroke-width="1"/>
+    </svg>
+    <svg class="deco heart3" width="14" height="14" viewBox="0 0 24 24"><path d="M12 21 C6 16 2 12 2 8.5 C2 5 5 3 8 3 C10 3 12 5 12 7 C12 5 14 3 16 3 C19 3 22 5 22 8.5 C22 12 18 16 12 21 Z" fill="#f2c5d0"/></svg>
+    <svg class="deco spark3" width="13" height="13" viewBox="0 0 24 24"><path d="M12 0 L14.5 9.5 24 12 14.5 14.5 12 24 9.5 14.5 0 12 9.5 9.5 Z" fill="#f7d9e2"/></svg>
+
+    <!-- 레퍼런스 스타일 장식: 날개 · 우표 · 다이아몬드 별 · 도트 원 · 음표 -->
+    <svg class="deco wing1" width="44" height="34" viewBox="0 0 48 36">
+        <path d="M24 18 Q10 2 2 10 Q10 14 14 18 Q8 20 4 26 Q14 26 20 22 Z" fill="#ffffff" stroke="#c99aa8" stroke-width="1"/>
+        <circle cx="12" cy="10" r="1.2" fill="#3a3a3a"/><circle cx="16" cy="14" r="1.2" fill="#3a3a3a"/>
+        <circle cx="10" cy="20" r="1.2" fill="#3a3a3a"/><circle cx="18" cy="18" r="1.2" fill="#3a3a3a"/>
+    </svg>
+    <svg class="deco stamp1" width="30" height="34" viewBox="0 0 30 34">
+        <rect x="2" y="2" width="26" height="30" rx="3" fill="#ffffff" stroke="#3a3a3a" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <path d="M11 10 h8 M11 14 h8 M12 18 h6" stroke="#c99aa8" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="15" cy="24" r="3" fill="#f2c5d0"/>
+    </svg>
+    <svg class="deco diamond1" width="14" height="14" viewBox="0 0 20 20"><path d="M10 0 L12 8 20 10 12 12 10 20 8 12 0 10 8 8 Z" fill="#f2c5d0"/></svg>
+    <svg class="deco diamond2" width="16" height="16" viewBox="0 0 20 20"><path d="M10 0 L12 8 20 10 12 12 10 20 8 12 0 10 8 8 Z" fill="#f7d9e2"/></svg>
+    <svg class="deco polka1" width="26" height="26" viewBox="0 0 26 26">
+        <circle cx="13" cy="13" r="12" fill="#3a3a3a"/>
+        <circle cx="9" cy="9" r="1.6" fill="#ffffff"/><circle cx="16" cy="11" r="1.6" fill="#ffffff"/>
+        <circle cx="11" cy="16" r="1.6" fill="#ffffff"/><circle cx="17" cy="17" r="1.6" fill="#ffffff"/>
+    </svg>
+    <svg class="deco note1" width="18" height="24" viewBox="0 0 18 24">
+        <path d="M6 4 v11 a3.5 3.5 0 1 0 2 3 V7 h7 v8 a3.5 3.5 0 1 0 2 3 V4 Z" fill="#c99aa8"/>
+    </svg>
+
+    <!-- 카드 주변 대형 한스타일 장식 -->
+    <svg class="frame-deco big-bow-l" width="48" height="36" viewBox="0 0 36 26">
+        <path d="M18 13 L4 3 Q0 13 4 23 Z" fill="#f2c5d0"/>
+        <path d="M18 13 L32 3 Q36 13 32 23 Z" fill="#f2c5d0"/>
+        <circle cx="18" cy="13" r="4" fill="#8c6070"/>
+    </svg>
+    <svg class="frame-deco big-heart-r" width="34" height="32" viewBox="0 0 24 24">
+        <path d="M12 21 C6 16 2 12 2 8.5 C2 5 5 3 8 3 C10 3 12 5 12 7 C12 5 14 3 16 3 C19 3 22 5 22 8.5 C22 12 18 16 12 21 Z" fill="#f2c5d0"/>
+    </svg>
+    <svg class="frame-deco big-flower-l" width="34" height="34" viewBox="0 0 24 24">
+        <circle cx="12" cy="6" r="4.5" fill="#f7d9e2"/>
+        <circle cx="18" cy="12" r="4.5" fill="#f7d9e2"/>
+        <circle cx="12" cy="18" r="4.5" fill="#f7d9e2"/>
+        <circle cx="6" cy="12" r="4.5" fill="#f7d9e2"/>
+        <circle cx="12" cy="12" r="2.5" fill="#f2c5d0"/>
+    </svg>
+    <svg class="frame-deco big-note-r" width="26" height="34" viewBox="0 0 24 24">
+        <path d="M6 3 v12 a3.5 3.5 0 1 0 2 3 V8 h8 v7 a3.5 3.5 0 1 0 2 3 V3 Z" fill="#c99aa8"/>
+    </svg>
+    <svg class="frame-deco big-polka-l" width="34" height="34" viewBox="0 0 26 26">
+        <circle cx="13" cy="13" r="12" fill="#3a3a3a"/>
+        <circle cx="9" cy="9" r="1.8" fill="#ffffff"/><circle cx="16" cy="11" r="1.8" fill="#ffffff"/>
+        <circle cx="11" cy="16" r="1.8" fill="#ffffff"/><circle cx="17" cy="17" r="1.8" fill="#ffffff"/>
+    </svg>
+    <svg class="frame-deco big-stamp-r" width="34" height="38" viewBox="0 0 30 34">
+        <rect x="2" y="2" width="26" height="30" rx="3" fill="#ffffff" stroke="#3a3a3a" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <path d="M11 10 h8 M11 14 h8 M12 18 h6" stroke="#c99aa8" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="15" cy="24" r="3" fill="#f2c5d0"/>
+    </svg>
+    <svg class="frame-deco big-star-l" width="30" height="30" viewBox="0 0 28 28">
+        <path d="M14 0 L17 10 L27 14 L17 18 L14 28 L11 18 L1 14 L11 10 Z" fill="#f2c5d0"/>
+    </svg>
+    <svg class="frame-deco big-heart-l" width="30" height="28" viewBox="0 0 24 24">
+        <path d="M12 21 C6 16 2 12 2 8.5 C2 5 5 3 8 3 C10 3 12 5 12 7 C12 5 14 3 16 3 C19 3 22 5 22 8.5 C22 12 18 16 12 21 Z" fill="#f7d9e2"/>
+    </svg>
+    <svg class="frame-deco big-bow-r" width="42" height="32" viewBox="0 0 36 26">
+        <path d="M18 13 L4 3 Q0 13 4 23 Z" fill="#f7d9e2"/>
+        <path d="M18 13 L32 3 Q36 13 32 23 Z" fill="#f7d9e2"/>
+        <circle cx="18" cy="13" r="4" fill="#8c6070"/>
+    </svg>
+
+    <header>
+        <div class="header-wrap">
+            <div class="top-row">
+                <div class="logo">✿ LEE CHAE RAM <span class="heart">♥</span> PORTFOLIO</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#intro">자기소개</a></li>
+                    <li><a href="#project">프로젝트</a></li>
+                    <li><a href="#skill">보유 역량</a></li>
+                    <li><a href="#activity">활동 기록</a></li>
+                    <li><a href="#contact">연락처</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- ===== 자기소개 ===== -->
+        <section id="intro">
+            <h2><span class="pink-line"></span>자기소개</h2>
+            <div class="intro-wrap">
+                <!-- 패브릭 패치 스타일 데이터 작업실 일러스트 (독립 컨테이너) -->
+                <div class="scene-motion" id="sceneMotion">
+                    <button class="anim-toggle-btn" id="animToggleBtn">애니메이션 정지</button>
+                    <div class="frame-inner">
+                        <svg width="100%" height="220" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <filter id="fabricShadow" x="-20%" y="-20%" width="140%" height="140%">
+                                    <feDropShadow dx="2" dy="3" stdDeviation="2" flood-color="#8c6070" flood-opacity="0.25"/>
+                                </filter>
+                            </defs>
+                            <!-- 배경 패브릭 패치 (두 조각 천) -->
+                            <rect x="10" y="10" width="200" height="200" rx="16" fill="#fbeef2"/>
+                            <path d="M10 10 H210 V110 L10 130 Z" fill="#f7d9e2" opacity="0.7"/>
+                            <path d="M10 130 L210 110 V210 H10 Z" fill="#fff6ec" opacity="0.9"/>
+                            <!-- 배경 이음선 (박음질) -->
+                            <path d="M10 130 L210 110" stroke="#c99aa8" stroke-width="1.4" stroke-dasharray="4 3" fill="none"/>
+
+                            <!-- 나무 책상 (패브릭 조각) -->
+                            <rect x="24" y="148" width="172" height="34" rx="5" fill="#d9b78c" filter="url(#fabricShadow)"/>
+                            <rect x="24" y="148" width="172" height="34" rx="5" fill="none" stroke="#a9825a" stroke-width="1.2" stroke-dasharray="4 3"/>
+                            <!-- 책상 나뭇결 천 조각 -->
+                            <path d="M34 160 H186 M34 170 H186" stroke="#c19a6b" stroke-width="1" stroke-dasharray="3 4" fill="none"/>
+
+                            <!-- 왼쪽 모니터 -->
+                            <g filter="url(#fabricShadow)">
+                                <rect x="34" y="66" width="72" height="60" rx="6" fill="#e8f0f6"/>
+                                <rect x="34" y="66" width="72" height="60" rx="6" fill="none" stroke="#7d93a6" stroke-width="1.2" stroke-dasharray="4 3"/>
+                                <!-- 화면: 데이터 막대 -->
+                                <rect x="42" y="100" width="8" height="18" fill="#f2c5d0"/>
+                                <rect x="56" y="92" width="8" height="26" fill="#b7d6e6"/>
+                                <rect x="70" y="104" width="8" height="14" fill="#f2c5d0"/>
+                                <rect x="84" y="88" width="8" height="30" fill="#7d93a6"/>
+                                <!-- 모니터 받침대 -->
+                                <rect x="62" y="126" width="16" height="8" fill="#a9825a"/>
+                            </g>
+
+                            <!-- 오른쪽 모니터 -->
+                            <g filter="url(#fabricShadow)">
+                                <rect x="120" y="56" width="72" height="60" rx="6" fill="#ffffff"/>
+                                <rect x="120" y="56" width="72" height="60" rx="6" fill="none" stroke="#7d93a6" stroke-width="1.2" stroke-dasharray="4 3"/>
+                                <!-- 화면: 꺾은선 그래프 -->
+                                <polyline points="128,104 138,94 148,100 158,84 168,90 180,76" fill="none" stroke="#c9738a" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="138" cy="94" r="2.5" fill="#f2c5d0"/>
+                                <circle cx="158" cy="84" r="2.5" fill="#f2c5d0"/>
+                                <circle cx="180" cy="76" r="2.5" fill="#f2c5d0"/>
+                                <rect x="148" y="116" width="16" height="8" fill="#a9825a"/>
+                            </g>
+
+                            <!-- 화분 식물 (패브릭 잎) -->
+                            <g filter="url(#fabricShadow)">
+                                <path d="M46 148 L42 128 Q50 118 56 128 Z" fill="#8fb98a"/>
+                                <path d="M58 148 L60 124 Q70 118 72 130 Z" fill="#73a86f"/>
+                                <path d="M52 148 L52 122 Q46 114 42 126 Z" fill="#a6cba1"/>
+                                <path d="M44 148 H68 L64 170 H48 Z" fill="#e8b7a0"/>
+                                <path d="M44 148 H68 L64 170 H48 Z" fill="none" stroke="#b97f66" stroke-width="1.1" stroke-dasharray="3 3"/>
+                            </g>
+
+                            <!-- 머그컵 (패브릭 조각) -->
+                            <g filter="url(#fabricShadow)">
+                                <path d="M146 132 H168 V150 Q168 156 162 156 H152 Q146 156 146 150 Z" fill="#f2c5d0"/>
+                                <path d="M146 132 H168 V150 Q168 156 162 156 H152 Q146 156 146 150 Z" fill="none" stroke="#c9738a" stroke-width="1.1" stroke-dasharray="3 3"/>
+                                <path d="M168 138 Q176 138 176 146 Q176 153 168 153" fill="none" stroke="#c9738a" stroke-width="2"/>
+                            </g>
+
+                            <!-- 패치 하트 장식 -->
+                            <path d="M190 34 l3 -3 a3.5 3.5 0 0 1 5 -1 a3.5 3.5 0 0 1 1 5 l-4 4 z" fill="#fff" stroke="#c9738a" stroke-dasharray="2 2"/>
+                        </svg>
+                    </div>
+                    <div class="photo-caption">♡ 패브릭으로 꿰매어 만든 데이터 작업실 일러스트 ♡</div>
+                </div>
+
+                <!-- 소개 글 + 메모 -->
+                <div class="intro-text">
+                    <div class="card intro-card">
+                        <svg class="card-deco tr" width="18" height="18" viewBox="0 0 28 28"><path d="M14 0 L17 10 L27 14 L17 18 L14 28 L11 18 L1 14 L11 10 Z" fill="#f2c5d0"/></svg>
+                        <span class="profile-tag">가톨릭대학교 경영정보학과</span>
+                        <p>안녕하세요. 가톨릭대학교 경영정보학과에 재학 중인 이채람입니다.</p>
+                        <p>경영과 IT를 연결하는 데이터 분석과 정보 시스템에 관심이 많습니다. 데이터를 정제하고 시각화해 의미 있는 인사이트를 도출하는 일, 사용자 친화적인 웹 환경을 구현하는 일에 흥미를 느낍니다.</p>
+                        <p>성실하고 꾸준한 자세로 팀 프로젝트에 임하며, 배운 내용을 실제 결과물로 만들기 위해 노력하고 있습니다.</p>
+                        <ul class="intro-list">
+                            <li>데이터 분석 및 시각화</li>
+                            <li>경영정보시스템 기획</li>
+                            <li>웹 페이지 제작 기초</li>
+                            <li>보고서 작성 및 발표</li>
+                        </ul>
+                        <svg class="card-deco bl" width="32" height="24" viewBox="0 0 36 26">
+                            <path d="M18 13 L4 3 Q0 13 4 23 Z" fill="#f2c5d0"/>
+                            <path d="M18 13 L32 3 Q36 13 32 23 Z" fill="#f2c5d0"/>
+                            <circle cx="18" cy="13" r="4" fill="#8c6070"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 프로젝트 ===== -->
+        <section id="project">
+            <h2><span class="pink-line"></span>프로젝트</h2>
+            <div class="project-list">
+                <div class="project-card">
+                    <svg class="card-deco tr" width="14" height="14" viewBox="0 0 20 20"><path d="M10 0 L12 8 20 10 12 12 10 20 8 12 0 10 8 8 Z" fill="#f7d9e2"/></svg>
+                    <span class="stamp">No.01</span>
+                    <h3>고객 데이터 분석</h3>
+                    <p>고객 행동 데이터를 정제하고 분석한 프로젝트</p>
+                    <button class="detail-btn" onclick="toggleDetail('p1')">상세 보기</button>
+                    <div class="project-detail" id="p1">
+                        <p>• 주제: 고객 이용 패턴 분석</p>
+                        <p>• 사용 툴: Python, Pandas, Matplotlib</p>
+                        <p>• 역할: 데이터 전처리, 시각화, 보고서 작성</p>
+                        <p>• 결과: 이용자 특성에 따른 마케팅 제안 도출</p>
+                    </div>
+                    <svg class="card-deco bl" width="18" height="24" viewBox="0 0 18 24">
+                        <path d="M6 4 v11 a3.5 3.5 0 1 0 2 3 V7 h7 v8 a3.5 3.5 0 1 0 2 3 V4 Z" fill="#c99aa8"/>
+                    </svg>
+                </div>
+                <div class="project-card">
+                    <svg class="card-deco tr" width="14" height="14" viewBox="0 0 20 20"><path d="M10 0 L12 8 20 10 12 12 10 20 8 12 0 10 8 8 Z" fill="#f7d9e2"/></svg>
+                    <span class="stamp">No.02</span>
+                    <h3>개인 웹 페이지 제작</h3>
+                    <p>HTML/CSS 기반 정적 웹사이트 구현 실습</p>
+                    <button class="detail-btn" onclick="toggleDetail('p2')">상세 보기</button>
+                    <div class="project-detail" id="p2">
+                        <p>• 주제: 개인 포트폴리오 웹 제작 실습</p>
+                        <p>• 사용 툴: HTML, CSS, JavaScript</p>
+                        <p>• 역할: 레이아웃 설계, 반응형 구현</p>
+                        <p>• 결과: 모바일·PC 모두 사용 가능한 정적 사이트 완성</p>
+                    </div>
+                    <svg class="card-deco bl" width="30" height="22" viewBox="0 0 36 26">
+                        <path d="M18 13 L4 3 Q0 13 4 23 Z" fill="#f7d9e2"/>
+                        <path d="M18 13 L32 3 Q36 13 32 23 Z" fill="#f7d9e2"/>
+                        <circle cx="18" cy="13" r="4" fill="#8c6070"/>
+                    </svg>
+                </div>
+                <div class="project-card">
+                    <svg class="card-deco tr" width="14" height="14" viewBox="0 0 20 20"><path d="M10 0 L12 8 20 10 12 12 10 20 8 12 0 10 8 8 Z" fill="#f7d9e2"/></svg>
+                    <span class="stamp">No.03</span>
+                    <h3>경영정보 시스템 조사</h3>
+                    <p>기업 정보시스템 사례 조사 및 발표</p>
+                    <button class="detail-btn" onclick="toggleDetail('p3')">상세 보기</button>
+                    <div class="project-detail" id="p3">
+                        <p>• 주제: 기업 ERP 시스템 활용 사례 분석</p>
+                        <p>• 사용 툴: PPT, 엑셀</p>
+                        <p>• 역할: 자료 조사, 정리, 발표</p>
+                        <p>• 결과: 시스템 도입 효과와 개선점 정리</p>
+                    </div>
+                    <svg class="card-deco bl" width="18" height="24" viewBox="0 0 18 24">
+                        <path d="M6 4 v11 a3.5 3.5 0 1 0 2 3 V7 h7 v8 a3.5 3.5 0 1 0 2 3 V4 Z" fill="#c99aa8"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 보유 역량 ===== -->
+        <section id="skill">
+            <h2><span class="pink-line"></span>보유 역량</h2>
+            <div class="skill-wrap">
+                <div class="skill-item">
+                    <h4>데이터 분석</h4>
+                    <p>Python, Pandas, Excel</p>
+                </div>
+                <div class="skill-item">
+                    <h4>시각화 &amp; 문서</h4>
+                    <p>Matplotlib, PPT, 한글</p>
+                </div>
+                <div class="skill-item">
+                    <h4>웹 개발 기초</h4>
+                    <p>HTML, CSS, JavaScript</p>
+                </div>
+                <div class="skill-item">
+                    <h4>업무 역량</h4>
+                    <p>문서 정리, 팀 협업, 발표</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 활동 기록 ===== -->
+        <section id="activity">
+            <h2><span class="pink-line"></span>활동 기록</h2>
+            <div class="activity-item">
+                <h4>가톨릭대학교 경영정보학과 수업 활동</h4>
+                <p>데이터 분석, 경영정보시스템 관련 수업 프로젝트 수행</p>
+            </div>
+            <div class="activity-item">
+                <h4>학과 스터디 참여</h4>
+                <p>파이썬 기초와 데이터 실습 스터디에 참여</p>
+            </div>
+            <div class="activity-item">
+                <h4>교내 발표 대회 참가</h4>
+                <p>경영 관련 주제로 팀 발표 진행</p>
+            </div>
+        </section>
+
+        <!-- ===== 연락처 ===== -->
+        <section id="contact">
+            <h2><span class="pink-line"></span>연락처</h2>
+            <div class="card contact-box">
+                <svg class="card-deco tr" width="20" height="26" viewBox="0 0 18 24">
+                    <path d="M6 4 v11 a3.5 3.5 0 1 0 2 3 V7 h7 v8 a3.5 3.5 0 1 0 2 3 V4 Z" fill="#c99aa8"/>
+                </svg>
+                <svg class="card-deco bl" width="16" height="16" viewBox="0 0 24 24"><path d="M12 21 C6 16 2 12 2 8.5 C2 5 5 3 8 3 C10 3 12 5 12 7 C12 5 14 3 16 3 C19 3 22 5 22 8.5 C22 12 18 16 12 21 Z" fill="#f7d9e2"/></svg>
+                <p>이름: 이채람</p>
+                <p>소속: 가톨릭대학교 경영정보학과</p>
+                <p>이메일: <span class="contact-email">licailan2026@126.com</span></p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        ✿ 이채람 포트폴리오 · 가톨릭대학교 경영정보학과 ✿
+    </footer>
+
+    <script>
+        function toggleDetail(id) {
+            const el = document.getElementById(id);
+            if (el.style.display === 'block') {
+                el.style.display = 'none';
+            } else {
+                el.style.display = 'block';
+            }
+        }
+
+        /* ===== 일러스트 애니메이션 ===== */
+        const sceneEl = document.getElementById('sceneMotion');
+        const toggleBtn = document.getElementById('animToggleBtn');
+        const bubbleLayer = document.getElementById('bubbleLayer');
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const isMobile = window.matchMedia('(max-width: 768px)').matches || navigator.maxTouchPoints > 0;
+
+        const PERIOD = 7000;        // 7초 주기
+        const FLOAT_RANGE = 5;      // 상하 부유 5px
+        const MAX_TILT = 4;        // 최대 기울기 4도
+        const SCROLL_MAX_UP = 20;   // 스크롤 시 최대 20px 상향 이동
+
+        let paused = reduceMotion.matches;
+        let rafId = null;
+        let mouseX = 0.5;
+        let mouseY = 0.5;
+        let scrollY = window.scrollY;
+
+        /* 배경 거품 생성: 화면 전체에 격자 분산, 크기/속도/방향 계층화 */
+        const bubbles = [];
+        let lastT = null;
+        function createBubbles(count) {
+            const cols = 4;
+            const rows = Math.ceil(count / cols);
+            for (let i = 0; i < count; i++) {
+                const b = document.createElement('div');
+                b.className = 'bubble';
+                /* 크기를 3단계로 나눠 같은 영역에 큰 거품이 몰리지 않게 함 */
+                const tier = i % 3;
+                const size = tier === 0 ? 20 + Math.random() * 8
+                            : tier === 1 ? 13 + Math.random() * 6
+                            : 9 + Math.random() * 5;
+                b.style.width = size + 'px';
+                b.style.height = size + 'px';
+                bubbleLayer.appendChild(b);
+                const col = i % cols;
+                const row = Math.floor(i / cols);
+                const w = window.innerWidth || 1200;
+                const h = window.innerHeight || 800;
+                /* 사선 아래 방향으로 통일 (좌우 기울기 혼합), 속도 20% 증가 */
+                const angle = Math.PI / 3 + Math.random() * (Math.PI / 3); // 60°~120° (아래 방향)
+                const speed = (0.12 + Math.random() * 0.18) * 1.2 * 1.3 * 1.4;
+                bubbles.push({
+                    el: b,
+                    size: size,
+                    /* 격자 기준 위치에 무작위 여유를 더해 초기 겹침 방지 */
+                    x: ((col + 0.5) / cols) * w + (Math.random() - 0.5) * 80,
+                    y: ((row + 0.5) / rows) * h + (Math.random() - 0.5) * 80,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed
+                });
+            }
+        }
+        createBubbles(20);
+
+        /* 마우스 추적: PC에서만, 모바일 터치 환경에서는 끔 */
+        if (!isMobile) {
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX / window.innerWidth;
+                mouseY = e.clientY / window.innerHeight;
+            });
+        }
+        window.addEventListener('scroll', () => {
+            scrollY = window.scrollY;
+        });
+
+        /* 탭이 숨겨지면 애니메이션 정지, 보이면 재개 */
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                if (rafId) cancelAnimationFrame(rafId);
+                rafId = null;
+            } else if (!paused) {
+                rafId = requestAnimationFrame(loop);
+            }
+        });
+
+        /* 수동 정지 / 재생 버튼 */
+        toggleBtn.addEventListener('click', () => {
+            paused = !paused;
+            toggleBtn.textContent = paused ? '애니메이션 시작' : '애니메이션 정지';
+            if (paused) {
+                if (rafId) cancelAnimationFrame(rafId);
+                rafId = null;
+                sceneEl.style.transform = 'translateY(0px) rotateX(0deg) rotateY(0deg)';
+            } else {
+                rafId = requestAnimationFrame(loop);
+            }
+        });
+
+        /* 시스템 설정: 동작 줄이기가 바뀌면 반영 */
+        reduceMotion.addEventListener('change', (e) => {
+            if (e.matches) {
+                paused = true;
+                toggleBtn.textContent = '애니메이션 시작';
+                if (rafId) cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+        });
+
+        function loop(timestamp) {
+            if (paused || document.hidden) {
+                rafId = null;
+                return;
+            }
+
+            /* 1) 상하 부유 (7초 주기, ±5px) */
+            const phase = (timestamp % PERIOD) / PERIOD;
+            const floatY = Math.sin(phase * Math.PI * 2) * FLOAT_RANGE;
+
+            /* 2) 스크롤 시 상향 이동 (최대 20px) */
+            const scrollRatio = Math.min(scrollY / 600, 1);
+            const scrollUp = scrollRatio * SCROLL_MAX_UP;
+
+            /* 3) 마우스 기울기 (PC만, 최대 4도) */
+            let rotateX = 0;
+            let rotateY = 0;
+            if (!isMobile) {
+                rotateY = (mouseX - 0.5) * MAX_TILT * 2;
+                rotateX = -(mouseY - 0.5) * MAX_TILT;
+            }
+
+            sceneEl.style.transform =
+                'translateY(' + (floatY - scrollUp) + 'px) ' +
+                'rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg)';
+
+            /* 4) 배경 거품: 화면 전체를 느리게 부유, 경계에서 반대편으로 회귀 */
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            const dt = lastT == null ? 1 : Math.min((timestamp - lastT) / 16.7, 3);
+            lastT = timestamp;
+
+            bubbles.forEach((b) => {
+                b.x += b.vx * dt;
+                b.y += b.vy * dt;
+                /* 화면 밖으로 나가면 반대편으로 이어 붙이기 */
+                if (b.x < -40) b.x = w + 30;
+                if (b.x > w + 40) b.x = -30;
+                if (b.y < -40) b.y = h + 30;
+                if (b.y > h + 40) b.y = -30;
+            });
+
+            /* 거품 간 가벼운 분리력: 서로 겹치지 않도록 밀어냄 */
+            for (let i = 0; i < bubbles.length; i++) {
+                for (let j = i + 1; j < bubbles.length; j++) {
+                    const a = bubbles[i];
+                    const c = bubbles[j];
+                    const dx = c.x - a.x;
+                    const dy = c.y - a.y;
+                    const d = Math.hypot(dx, dy);
+                    const minDist = (a.size + c.size) / 2 * 0.9;
+                    if (d > 0.01 && d < minDist) {
+                        const push = (minDist - d) / 2;
+                        const nx = dx / d;
+                        const ny = dy / d;
+                        a.x -= nx * push;
+                        a.y -= ny * push;
+                        c.x += nx * push;
+                        c.y += ny * push;
+                    }
+                }
+            }
+
+            bubbles.forEach((b) => {
+                b.el.style.left = b.x + 'px';
+                b.el.style.top = b.y + 'px';
+            });
+
+            rafId = requestAnimationFrame(loop);
+        }
+
+        if (!paused) {
+            rafId = requestAnimationFrame(loop);
+        }
+    </script>
+</body>
+</html>
